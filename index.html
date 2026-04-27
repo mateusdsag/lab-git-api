@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Chuck Norris Jokes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background:
+linear-gradient(135deg,#0f172a,#1d4ed8,#7c3aed);
+background-size:300% 300%;
+animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:100%;
+max-width:760px;
+padding:45px;
+border-radius:30px;
+
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(18px);
+
+box-shadow:
+0 8px 32px rgba(0,0,0,.25);
+
+text-align:center;
+color:white;
+}
+
+.avatar{
+font-size:70px;
+margin-bottom:15px;
+animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-10px);
+}
+}
+
+h1{
+font-size:2.4rem;
+margin-bottom:10px;
+}
+
+.subtitle{
+opacity:.85;
+margin-bottom:35px;
+}
+
+.joke-box{
+background:rgba(255,255,255,.14);
+border:1px solid rgba(255,255,255,.25);
+padding:35px;
+border-radius:22px;
+min-height:220px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+line-height:1.9;
+font-size:1.2rem;
+
+margin-bottom:30px;
+
+transition:.35s;
+}
+
+.joke-box:hover{
+transform:scale(1.01);
+}
+
+.fade{
+animation:fade .5s;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:none;
+}
+}
+
+button{
+border:none;
+outline:none;
+padding:18px 36px;
+font-size:1rem;
+font-weight:700;
+border-radius:60px;
+cursor:pointer;
+
+background:linear-gradient(
+90deg,
+#f59e0b,
+#ef4444
+);
+
+color:white;
+
+box-shadow:
+0 8px 20px rgba(0,0,0,.25);
+
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-4px) scale(1.03);
+}
+
+button:active{
+transform:scale(.98);
+}
+
+.loader{
+margin-top:20px;
+display:none;
+font-weight:600;
+}
+
+.footer{
+margin-top:30px;
+font-size:.9rem;
+opacity:.75;
+}
+
+@media(max-width:650px){
+
+.card{
+padding:30px 22px;
+}
+
+h1{
+font-size:1.8rem;
+}
+
+.joke-box{
+font-size:1rem;
+padding:25px;
+min-height:200px;
+}
+
+button{
+width:100%;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<div class="avatar">😎</div>
+
+<h1>Chuck Norris Joke Generator</h1>
+
+<p class="subtitle">
+Piadas aleatórias da API do Chuck Norris com um clique.
+</p>
+
+<div id="jokeBox" class="joke-box">
+Carregando uma piada épica...
+</div>
+
+<button onclick="getJoke()">
+🔥 Nova Piada
+</button>
+
+<div id="loading" class="loader">
+Buscando mais uma lenda do Chuck Norris...
+</div>
+
+<div class="footer">
+Powered by Chuck Norris API
+</div>
+
+</div>
+
+<script>
+async function getJoke(){
+
+const jokeBox=document.getElementById("jokeBox");
+const loading=document.getElementById("loading");
+
+loading.style.display="block";
+jokeBox.classList.remove("fade");
+
+try{
+
+const res=await fetch(
+"https://api.chucknorris.io/jokes/random"
+);
+
+const data=await res.json();
+
+setTimeout(()=>{
+jokeBox.innerText=data.value;
+jokeBox.classList.add("fade");
+loading.style.display="none";
+},500);
+
+}
+catch(error){
+
+jokeBox.innerText=
+"Erro ao carregar piada. Tenta novamente.";
+
+loading.style.display="none";
+}
+}
+
+getJoke();
+</script>
+
+</body>
+</html>
